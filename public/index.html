@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordens de Servico - NexoLabs</title>
+    <link rel="stylesheet" href="style.css?v=20260505-os-actions-02">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/logo-empresa.png" alt="NexoLabs" class="logo-image">
+                    <div class="logo-text">
+                        <h1>NexoLabs</h1>
+                        <p class="logo-subtitle">SoluÃ§Ãµes que conectam ao futuro</p>
+                    </div>
+                </div>
+                <p class="tagline">Ordens de serviÃ§o, propostas e indicadores</p>
+            </div>
+            <nav class="header-nav">
+                <a href="inicio.html" class="nav-link">InÃ­cio</a>
+                <a href="index.html" class="nav-link active">Ordens de Servico</a>
+                <a href="propostas.html" class="nav-link">Propostas</a>
+                <a href="dashboard.html" class="nav-link">Dashboards</a>
+                <a href="quadro.html" class="nav-link">Quadro</a>
+            </nav>
+            <div class="header-info">
+                <span class="api-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">verificando...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="indicators-section">
+                <h2 class="section-title">Resumo Operacional</h2>
+                <div class="indicators-grid">
+                    <div class="indicator-card">
+                        <div class="card-icon total"></div>
+                        <div class="card-content">
+                            <p class="card-label">Total de OS</p>
+                            <p class="card-value" id="totalOs">0</p>
+                        </div>
+                    </div>
+
+                    <div class="indicator-card">
+                        <div class="card-icon aberta"></div>
+                        <div class="card-content">
+                            <p class="card-label">Abertas</p>
+                            <p class="card-value" id="abertasOs">0</p>
+                        </div>
+                    </div>
+
+                    <div class="indicator-card">
+                        <div class="card-icon andamento"></div>
+                        <div class="card-content">
+                            <p class="card-label">Em Andamento</p>
+                            <p class="card-value" id="andamentoOs">0</p>
+                        </div>
+                    </div>
+
+                    <div class="indicator-card">
+                        <div class="card-icon concluida"></div>
+                        <div class="card-content">
+                            <p class="card-label">Concluidas</p>
+                            <p class="card-value" id="concluidasOs">0</p>
+                        </div>
+                    </div>
+
+                    <div class="indicator-card">
+                        <div class="card-icon cancelada"></div>
+                        <div class="card-content">
+                            <p class="card-label">Canceladas</p>
+                            <p class="card-value" id="canceladasOs">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filters-section">
+                <h2 class="section-title">Filtros</h2>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="filterTecnico">Tecnico</label>
+                        <div class="search-box">
+                            <input type="text" id="filterTecnico" class="search-input" placeholder="Digite para buscar..." autocomplete="off">
+                            <input type="hidden" id="filterTecnicoId" value="">
+                            <ul id="filterTecnicoList" class="search-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterCliente">Cliente</label>
+                        <div class="search-box">
+                            <input type="text" id="filterCliente" class="search-input" placeholder="Digite para buscar..." autocomplete="off">
+                            <input type="hidden" id="filterClienteId" value="">
+                            <ul id="filterClienteList" class="search-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterPropostaNumero">Proposta</label>
+                        <input type="text" id="filterPropostaNumero" class="filter-input" placeholder="Numero da proposta">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterStatus">Status</label>
+                        <select id="filterStatus" class="filter-select">
+                            <option value="">Todos os status</option>
+                            <option value="A">Aberta</option>
+                            <option value="E">Em Andamento</option>
+                            <option value="F">Concluida</option>
+                            <option value="C">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterDataInicio">Data Inicial</label>
+                        <input type="date" id="filterDataInicio" class="filter-input">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterDataFim">Data Final</label>
+                        <input type="date" id="filterDataFim" class="filter-input">
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button id="btnBuscar" class="btn btn-primary">Buscar</button>
+                        <button id="btnLimpar" class="btn btn-secondary">Limpar Filtros</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="orders-section">
+                <h2 class="section-title">Ordens de Servico</h2>
+
+                <div id="loadingMessage" class="message-box">
+                    <p>Carregando dados...</p>
+                </div>
+
+                <div id="emptyMessage" class="message-box" style="display: none;">
+                    <p>Nenhuma ordem de servico encontrada com os filtros selecionados.</p>
+                </div>
+
+                <div id="errorMessage" class="message-box error" style="display: none;">
+                    <p id="errorText">Erro ao carregar os dados</p>
+                </div>
+
+                <div id="tableContainer" style="display: none;">
+                    <div class="table-wrapper">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Numero OS</th>
+                                    <th>Proposta</th>
+                                    <th>Cliente</th>
+                                    <th>Tecnico</th>
+                                    <th>Data Abertura</th>
+                                    <th>Data Agendada</th>
+                                    <th>Status</th>
+                                    <th>Descricao</th>
+                                    <th>Acao</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button id="btnPaginaAnterior" class="btn btn-secondary pagination-button" type="button">Anterior</button>
+                        <span id="paginationInfo" class="pagination-info"></span>
+                        <button id="btnProximaPagina" class="btn btn-secondary pagination-button" type="button">Proxima</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dashboard de Ordens de Servico. Desenvolvido para NexoLabs</p>
+            <p class="footer-version">v1.2.0 | Modulo Operacional</p>
+        </div>
+    </footer>
+
+    <script src="app.js?v=20260508-os-paginacao-01"></script>
+</body>
+</html>

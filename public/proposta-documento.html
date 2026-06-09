@@ -1,0 +1,995 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .documento-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header-accent {
+            height: 10px;
+            background: linear-gradient(90deg, #1b2d4f 0%, #2d4a7a 55%, #f39c12 100%);
+        }
+
+        .documento {
+            background: white;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        /* CabeÃ§alho */
+        .documento-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 26px;
+            padding: 24px 0 22px;
+            border-bottom: 1px solid #e7edf5;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.08));
+        }
+
+        .empresa-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .empresa-slogan {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #1b2d4f;
+            letter-spacing: 0.25px;
+        }
+
+        .empresa-subtitle {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .documento-tipo {
+            min-width: 280px;
+            text-align: left;
+            background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+            border: 1px solid #e7edf5;
+            border-radius: 10px;
+            padding: 14px 14px 12px;
+            box-shadow: 0 8px 22px rgba(27, 45, 79, 0.08);
+        }
+
+        .documento-tipo h2 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            letter-spacing: 0.6px;
+            color: #1b2d4f;
+        }
+
+        .documento-numero {
+            font-size: 13px;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .documento-numero strong {
+            display: inline-block;
+            min-width: 62px;
+            font-size: 10px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #6b7280;
+        }
+
+        .documento-meta {
+            min-width: 280px;
+            background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+            border: 1px solid #e7edf5;
+            border-radius: 10px;
+            padding: 14px 14px 12px;
+            box-shadow: 0 8px 22px rgba(27, 45, 79, 0.08);
+        }
+
+        .documento-meta-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .documento-meta-title h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 0.6px;
+            color: #1b2d4f;
+        }
+
+        .documento-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 14px;
+        }
+
+        .meta-item {
+            display: grid;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #6b7280;
+            font-weight: 700;
+        }
+
+        .meta-value {
+            font-size: 13px;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        /* SeÃ§Ãµes */
+        .secao {
+            margin-bottom: 35px;
+        }
+
+        .secao-titulo {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #1b2d4f;
+            padding: 12px 15px;
+            background-color: #f0f4f8;
+            border-left: 4px solid #f39c12;
+            margin-bottom: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .campo-valor {
+            font-size: 14px;
+            color: #333;
+            word-break: break-word;
+        }
+
+        /* Tabela */
+        .tabela-itens {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        .tabela-itens thead {
+            background-color: #1b2d4f;
+            color: white;
+        }
+
+        .tabela-itens th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #1b2d4f;
+        }
+
+        .tabela-itens td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tabela-itens tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .tabela-itens tbody tr:hover {
+            background-color: #f0f4f8;
+        }
+
+        .texto-direita {
+            text-align: right;
+        }
+
+        /* Totais */
+        .totais-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .totais-box {
+            width: 300px;
+            border: 2px solid #1b2d4f;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .totais-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .totais-linha.total {
+            background-color: #1b2d4f;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            border-bottom: none;
+        }
+
+        .totais-linha.total .label {
+            font-size: 14px;
+        }
+
+        /* RodapÃ© */
+        .documento-footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* BotÃµes */
+        .botoes-acao {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-voltar {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-voltar:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-imprimir {
+            background-color: #1b2d4f;
+            color: white;
+        }
+
+        .btn-imprimir:hover {
+            background-color: #0f1a2e;
+        }
+
+        /* Print */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .documento-wrapper {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .header-accent {
+                height: 6px;
+            }
+
+            .botoes-acao {
+                display: none;
+            }
+
+            .documento {
+                padding: 0;
+            }
+
+            .documento-meta {
+                box-shadow: none;
+            }
+
+            .documento-tipo {
+                box-shadow: none;
+            }
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .documento-tipo .status-badge {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+            float: right;
+            margin-top: -2px;
+        }
+
+        .status-aberta {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-enviada {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-aprovada {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-reprovada {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-cancelada {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+
+        .carregando {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1b2d4f;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .campo-multiline {
+            white-space: pre-wrap;
+            word-break: break-word;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #f39c12;
+        }
+
+        .observacoes-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #f39c12;
+            margin-top: 20px;
+        }
+
+        .observacoes-section h4 {
+            color: #1b2d4f;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="documento-wrapper">
+        <div class="header-accent"></div>
+        <div class="botoes-acao">
+            <button class="btn btn-voltar" onclick="window.history.back()">â† Voltar</button>
+            <button class="btn btn-imprimir" onclick="window.print()">ðŸ–¨ï¸ Imprimir</button>
+        </div>
+
+        <div id="conteudo" class="documento">
+            <div class="carregando">
+                <div class="spinner"></div>
+                <p>Carregando proposta...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PROPOSAL_API = '/api/propostas';
+
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+            }).format(Number(valor) || 0);
+        }
+
+        function formatarData(valor) {
+            if (!valor) return '-';
+            const data = new Date(valor);
+            if (Number.isNaN(data.getTime())) return '-';
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        function getStatusClass(status) {
+            if (!status) return '';
+            const s = status.toUpperCase().replace(/ /g, '-');
+            return `status-${s.toLowerCase()}`;
+        }
+
+        async function carregarProposta() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id') || params.get('propostaId') || params.get('proposta');
+
+                if (!id) {
+                    document.getElementById('conteudo').innerHTML = '<p style="color: red;">ID da proposta nÃ£o fornecido</p>';
+                    return;
+                }
+
+                const response = await fetch(`${PROPOSAL_API}/${encodeURIComponent(id)}`);
+                const result = await response.json();
+
+                if (!result.success || !result.data) {
+                    document.getElementById('conteudo').innerHTML = '<p style="color: red;">Proposta nÃ£o encontrada</p>';
+                    return;
+                }
+
+                const proposta = result.data;
+                renderizarDocumento(proposta);
+                document.title = `Proposta ${proposta.numero_proposta || 'N/A'} - NexoLabs`;
+            } catch (error) {
+                console.error('Erro ao carregar proposta:', error);
+                document.getElementById('conteudo').innerHTML = '<p style="color: red;">Erro ao carregar a proposta</p>';
+            }
+        }
+
+        function renderizarDocumento(proposta) {
+            function parseNumero(valor) {
+                if (valor === null || valor === undefined || valor === '') return 0;
+                if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0;
+                const normalizado = String(valor).trim().replace(',', '.');
+                const n = Number(normalizado);
+                return Number.isFinite(n) ? n : 0;
+            }
+
+            function formatarPercentual(valor) {
+                const numero = parseNumero(valor);
+                if (!numero) return '';
+                return `${numero.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
+            }
+
+            function escapeHtml(valor) {
+                return String(valor ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function textoCustomizado(valor) {
+                const texto = String(valor ?? '').trim();
+                if (!texto) return '';
+                return escapeHtml(texto)
+                    .replace(/\s*\/\/\/\s*/g, '<br>')
+                    .replace(/\r?\n/g, '<br>');
+            }
+
+            function campoTexto(valor) {
+                return String(valor ?? '').trim();
+            }
+
+            function primeiroTexto(...valores) {
+                for (const valor of valores) {
+                    const texto = campoTexto(valor);
+                    if (texto) return texto;
+                }
+                return '';
+            }
+
+            function pareceNumero(valor) {
+                return /^\d+(?:[,.]\d+)?$/.test(campoTexto(valor));
+            }
+
+            function pareceDataTexto(valor) {
+                const texto = campoTexto(valor);
+                return /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(texto) || /^\d{4}-\d{2}-\d{2}/.test(texto);
+            }
+
+            function formatarDataFlex(valor) {
+                const texto = campoTexto(valor);
+                if (!texto) return '-';
+                if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(texto)) return texto;
+                return formatarData(texto);
+            }
+
+            function obterBaseComercial() {
+                return proposta.proposta_inicial || proposta;
+            }
+
+            function textoBaseComercial(campo, fallback = '') {
+                const base = obterBaseComercial();
+                return primeiroTexto(base?.[campo], proposta?.[campo], fallback);
+            }
+
+            function juntarLista(itens) {
+                const lista = itens.filter(Boolean);
+                if (lista.length <= 1) return lista[0] || '';
+                return `${lista.slice(0, -1).join(', ')} e ${lista[lista.length - 1]}`;
+            }
+
+            function montarCondicoesPagamento() {
+                const base = obterBaseComercial();
+                const condicao = String(base.condicao_pagamento || base.cond_pagto || proposta.condicao_pagamento || proposta.cond_pagto || '').trim();
+                const codigo = Number.parseInt(condicao, 10);
+                const entrada = parseNumero(base.valor_entrada ?? base.vl_entrada ?? proposta.valor_entrada ?? proposta.vl_entrada ?? 0);
+                const percentualEntrada = parseNumero(base.percentual_entrada ?? base.perc_entrada ?? proposta.percentual_entrada ?? proposta.perc_entrada ?? 0);
+                const valorParcela = parseNumero(base.valor_parcela ?? base.vl_parcela ?? proposta.valor_parcela ?? proposta.vl_parcela ?? 0);
+                const total = parseNumero(proposta.valor_total ?? proposta.vl_total ?? 0);
+                const parcelasPeloCodigo = Number.isFinite(codigo) && codigo >= 5 ? codigo - 4 : 0;
+                const parcelasPeloValor = entrada > 0 && valorParcela > 0
+                    ? Math.max(1, Math.round((total - entrada) / valorParcela))
+                    : 0;
+                const quantidadeParcelas = parcelasPeloCodigo || parcelasPeloValor;
+                const formaPartes = [];
+
+                if (entrada > 0) {
+                    const percentual = formatarPercentual(percentualEntrada);
+                    formaPartes.push(`${percentual ? `${percentual} de entrada` : 'Entrada'} (${formatarMoeda(entrada)})`);
+                }
+
+                if (quantidadeParcelas > 0 && valorParcela > 0) {
+                    formaPartes.push(`${quantidadeParcelas} ${quantidadeParcelas === 1 ? 'parcela' : 'parcelas'} de ${formatarMoeda(valorParcela)}`);
+                } else if (!formaPartes.length && condicao === '01') {
+                    formaPartes.push('A vista');
+                } else if (!formaPartes.length && condicao) {
+                    formaPartes.push(`Condicao ${condicao}`);
+                }
+
+                const dataEntrada = formatarData(base.pagamento_data_entrada || proposta.pagamento_data_entrada);
+                const datasParcelas = [
+                    base.pagamento_data_01 || proposta.pagamento_data_01,
+                    base.pagamento_data_02 || proposta.pagamento_data_02,
+                    base.pagamento_data_03 || proposta.pagamento_data_03,
+                    base.pagamento_data_04 || proposta.pagamento_data_04,
+                    base.pagamento_data_05 || proposta.pagamento_data_05,
+                ].slice(0, quantidadeParcelas).map(formatarData).filter((data) => data !== '-');
+                const prazoPartes = [];
+
+                if (entrada > 0 && dataEntrada !== '-') {
+                    prazoPartes.push(`Entrada em ${dataEntrada}`);
+                }
+
+                if (datasParcelas.length) {
+                    prazoPartes.push(`${datasParcelas.length === 1 ? 'Parcela em' : 'Parcelas em'} ${juntarLista(datasParcelas)}`);
+                }
+
+                return {
+                    forma: formaPartes.join(' + ') || 'A combinar com o cliente',
+                    prazo: prazoPartes.join('; ') || 'A definir em contrato',
+                };
+            }
+
+            const valorProdutosProposta = parseNumero(proposta.valor_produtos ?? proposta.vl_produto ?? 0);
+            const valorServicosProposta = parseNumero(proposta.valor_servicos ?? proposta.vl_servico ?? 0);
+            const valorTotalProposta = parseNumero(proposta.valor_total ?? proposta.vl_total ?? 0);
+            const descontoProdutos = parseNumero(proposta.valor_desconto_produtos ?? proposta.vl_desc ?? 0);
+            const descontoServicos = parseNumero(proposta.valor_desconto_servicos ?? proposta.vl_desc_serv ?? 0);
+            const descontoTotal = descontoProdutos + descontoServicos;
+            const condicoesPagamento = montarCondicoesPagamento();
+
+            // Renderizar tabela de produtos
+            let produtosHtml = '';
+            let totalProdutos = 0;
+            
+            if (proposta.itens && proposta.itens.produtos && proposta.itens.produtos.length > 0) {
+                proposta.itens.produtos.forEach(prod => {
+                    const quantidade = parseNumero(prod.quantidade || prod.qtd || prod.qtde || prod.quant || 0);
+                    const unitario = parseNumero(
+                        prod.valor_unitario ||
+                        prod.valor_venda_unitario ||
+                        (prod.valor_venda && quantidade ? parseNumero(prod.valor_venda) / quantidade : 0) ||
+                        prod.valor_unidade ||
+                        prod.vl_unitario ||
+                        prod.valor ||
+                        0
+                    );
+                    const valorRaw = parseNumero(prod.valor_total || prod.vl_total || prod.total || prod.valor_venda || 0);
+                    const valor = valorRaw > 0 ? valorRaw : (quantidade && unitario ? quantidade * unitario : 0);
+
+                    totalProdutos += valor;
+                    const descricao = prod.descricao || prod.desc || '-';
+                    
+                    produtosHtml += `
+                        <tr>
+                            <td>${descricao}</td>
+                            <td class="texto-direita">${quantidade.toFixed(2)}</td>
+                            <td class="texto-direita">${formatarMoeda(unitario)}</td>
+                            <td class="texto-direita">${formatarMoeda(valor)}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                produtosHtml = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 30px; color: #999;">
+                            <em>Sem produtos cadastrados nesta proposta.</em>
+                        </td>
+                    </tr>
+                `;
+            }
+            // Tabelas serÃ£o preenchidas diretamente no template abaixo.
+
+            // Renderizar tabela de serviÃ§os
+            let servicosHtml = '';
+            let totalServicos = 0;
+            
+            if (proposta.itens && proposta.itens.servicos && proposta.itens.servicos.length > 0) {
+                proposta.itens.servicos.forEach(serv => {
+                    const valor = parseNumero(serv.valor_total || serv.vl_total || serv.total || serv.valor || 0);
+                    totalServicos += valor;
+                    const descricao = serv.descricao || serv.desc || '-';
+                    
+                    servicosHtml += `
+                        <tr>
+                            <td>${descricao}</td>
+                            <td class="texto-direita">${formatarMoeda(valor)}</td>
+                        </tr>
+                    `;
+                });
+            } else if (valorServicosProposta > 0) {
+                totalServicos = valorServicosProposta;
+                servicosHtml = `
+                    <tr>
+                        <td>ServiÃƒÂ§os (total)</td>
+                        <td class="texto-direita">${formatarMoeda(valorServicosProposta)}</td>
+                    </tr>
+                `;
+            } else {
+                servicosHtml = `
+                    <tr>
+                        <td colspan="2" style="text-align: center; padding: 30px; color: #999;">
+                            <em>Sem serviÃ§os cadastrados nesta proposta.</em>
+                        </td>
+                    </tr>
+                `;
+            }
+            // Tabelas serÃ£o preenchidas diretamente no template abaixo.
+
+            // Calcular totais
+            const totalProdutosEfetivo = totalProdutos > 0 ? totalProdutos : valorProdutosProposta;
+            const totalServicosEfetivo = totalServicos > 0 ? totalServicos : valorServicosProposta;
+            const totalGeral = totalProdutosEfetivo + totalServicosEfetivo;
+            const totalOrcamento = valorTotalProposta > 0 ? valorTotalProposta : totalGeral;
+            const subtotalAntesDesconto = descontoTotal > 0 ? totalOrcamento + descontoTotal : totalOrcamento;
+            const percentualDescontoTotal = subtotalAntesDesconto > 0 ? (descontoTotal / subtotalAntesDesconto) * 100 : 0;
+            const descontoTotalTexto = descontoTotal > 0
+                ? `${formatarMoeda(descontoTotal)} (${formatarPercentual(percentualDescontoTotal)})`
+                : formatarMoeda(0);
+            const baseComercial = obterBaseComercial();
+            const memoConsideracoes = textoCustomizado(primeiroTexto(baseComercial.memo01, proposta.memo01));
+            const memoCondicoes = textoCustomizado(primeiroTexto(baseComercial.memo02, proposta.memo02));
+            const prazoEntregaDias = textoBaseComercial('campo11', '60');
+            const prazoInstalacaoDias = textoBaseComercial('campo12', '90');
+            const exibirPrazoEntrega = pareceNumero(prazoEntregaDias) && pareceNumero(prazoInstalacaoDias);
+            const contratoManutencao = textoCustomizado(textoBaseComercial('campo13'));
+            const garantiaCampo = textoBaseComercial('campo11');
+            const garantiaPeriodo = /mes|m[eÃª]s|ano/i.test(garantiaCampo) ? garantiaCampo : '12 meses';
+            const garantiaVencimento = pareceDataTexto(textoBaseComercial('campo12')) ? formatarDataFlex(textoBaseComercial('campo12')) : '';
+            const validadeProposta = formatarData(baseComercial.data_validade || proposta.data_validade);
+            const validadeTexto = validadeProposta !== '-' ? validadeProposta : '';
+            
+            const html = `
+                <div class="documento-header">
+                    <div class="logo-section">
+                        <img src="images/logo-empresa.png" alt="NexoLabs">
+                        <div class="empresa-info">
+                            <p style="margin-top: 0; font-size: 14px; font-weight: 700; color: #1b2d4f;">NexoLabs</p>
+                            <p class="empresa-slogan">SoluÃ§Ãµes que conectam ao futuro</p>
+                            <p class="empresa-subtitle">Propostas comerciais e projetos</p>
+                        </div>
+                    </div>
+                    <div class="documento-tipo">
+                        <h2>PROPOSTA COMERCIAL</h2>
+                        <div class="documento-numero">
+                            <strong>NÂº:</strong> ${proposta.numero_proposta || '-'}<br>
+                            <strong>Data:</strong> ${formatarData(proposta.data_proposta)}<br>
+                            <strong>Status:</strong> <span class="status-badge ${getStatusClass(proposta.status)}">${proposta.status || '-'}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: DADOS DO CLIENTE -->
+                <div class="secao">
+                    <div class="secao-titulo">Dados do Cliente</div>
+                    <table class="tabela-dados" style="width: 100%; font-size: 13px;">
+                        <tbody>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #e0e0e0;"><strong>Cliente:</strong></td>
+                                <td colspan="3" style="padding: 8px; border-bottom: 1px solid #e0e0e0;">${proposta.cliente_nome || '-'}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 1px solid #e0e0e0;"><strong>ResponsÃ¡vel:</strong></td>
+                                <td colspan="3" style="padding: 8px; border-bottom: 1px solid #e0e0e0;">${proposta.tecnico_nome || '-'}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px;"><strong>Proposta nÂº:</strong></td>
+                                <td style="padding: 8px;">${proposta.numero_proposta || '-'}</td>
+                                <td style="padding: 8px;"><strong>Data:</strong></td>
+                                <td style="padding: 8px;">${formatarData(proposta.data_proposta)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: APRESENTAÃ‡ÃƒO -->
+                <div class="secao">
+                    <div class="secao-titulo">ApresentaÃ§Ã£o</div>
+                    <div class="campo">
+                        <div class="campo-valor" style="font-size: 13px; line-height: 1.8;">
+                            <p style="margin-bottom: 10px;">Prezado(a) Cliente,</p>
+                            <p>Segue em anexo nossa proposta comercial com especificaÃ§Ãµes tÃ©cnicas do fornecimento de equipamentos e serviÃ§os de instalaÃ§Ã£o, configuraÃ§Ã£o e homologaÃ§Ã£o.</p>
+                            <p style="margin-top: 10px;">Colocamo-nos Ã  sua disposiÃ§Ã£o para esclarecimentos adicionais sobre esta proposta.</p>
+                            <p style="margin-top: 10px;"><strong>Atenciosamente,</strong></p>
+                            <p>NexoLabs - Equipe Comercial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: OBJETO DA PROPOSTA -->
+                <div class="secao" style="display:none;">
+                    <div class="secao-titulo">Objeto da Proposta</div>
+                    <div class="campo">
+                        <div class="campo-label">DescriÃ§Ã£o / Objeto</div>
+                        <div class="campo-valor">${proposta.descricao ? textoCustomizado(proposta.descricao) : 'Sem descriÃ§Ã£o informada'}</div>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: PREÃ‡OS -->
+                <div class="secao">
+                    <div class="secao-titulo">1. PreÃ§os</div>
+                    
+                    <div style="margin-bottom: 30px;" id="secaoProdutos">
+                        <h4 style="color: #1b2d4f; margin-bottom: 15px; font-size: 13px;">1.1. EQUIPAMENTOS / PRODUTOS:</h4>
+                        <table class="tabela-itens">
+                            <thead>
+                                <tr>
+                                    <th>DescriÃ§Ã£o</th>
+                                    <th style="width: 100px;">Quantidade</th>
+                                    <th style="width: 120px;">Valor Unit.</th>
+                                    <th style="width: 120px;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaProdutos">
+                                ${produtosHtml}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-bottom: 30px;" id="secaoServicos">
+                        <h4 style="color: #1b2d4f; margin-bottom: 15px; font-size: 13px;">1.2. SERVIÃ‡OS:</h4>
+                        <table class="tabela-itens">
+                            <thead>
+                                <tr>
+                                    <th>DescriÃ§Ã£o</th>
+                                    <th style="width: 120px;">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaServicos">
+                                ${servicosHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: TOTAIS -->
+                <div class="totais-section" style="margin-bottom: 30px;">
+                    <div class="totais-box">
+                        <div class="totais-linha">
+                            <span>Total de Produtos:</span>
+                            <span>${formatarMoeda(totalProdutosEfetivo)}</span>
+                        </div>
+                        <div class="totais-linha">
+                            <span>Total de ServiÃ§os:</span>
+                            <span>${formatarMoeda(totalServicosEfetivo)}</span>
+                        </div>
+                        <div class="totais-linha">
+                            <span>Subtotal antes dos descontos:</span>
+                            <span>${formatarMoeda(subtotalAntesDesconto)}</span>
+                        </div>
+                        <div class="totais-linha">
+                            <span>Total de Descontos:</span>
+                            <span>${descontoTotalTexto}</span>
+                        </div>
+                        <div class="totais-linha total">
+                            <span class="label">TOTAL GERAL:</span>
+                            <span>${formatarMoeda(totalOrcamento)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: OBSERVAÃ‡Ã•ES -->
+                <div class="secao">
+                    <div class="secao-titulo">ObservaÃ§Ãµes</div>
+                    <div class="campo">
+                        <div class="campo-valor" style="font-size: 13px;">
+                            ${proposta.observacoes
+                                ? textoCustomizado(proposta.observacoes)
+                                : '<em style="color: #999;">Nenhuma observaÃ§Ã£o adicionada.</em>'}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: CONDIÃ‡Ã•ES COMERCIAIS -->
+                <div class="secao">
+                    <div class="secao-titulo">2. CondiÃ§Ãµes Comerciais</div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: #1b2d4f; margin-bottom: 12px; font-size: 13px;">2.1 CONDIÃ‡Ã•ES DA PROPOSTA</h4>
+                        <div class="campo-valor" style="font-size: 13px; background: #f9f9f9; padding: 12px; border-left: 3px solid #1e73be;">
+                            Os preÃ§os constantes nesta proposta estÃ£o em REAL (R$) e serÃ£o considerados vÃ¡lidos dentro do prazo de validade informado neste documento.
+                            ${memoCondicoes ? `<br><br><strong>${memoCondicoes}</strong>` : ''}
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: #1b2d4f; margin-bottom: 12px; font-size: 13px;">2.2 CONDIÃ‡Ã•ES DE PAGAMENTO</h4>
+                        <table class="tabela-itens" style="font-size: 12px;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 50%;"><strong>Total da Proposta:</strong></td>
+                                    <td style="text-align: right;"><strong>${formatarMoeda(totalOrcamento)}</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Forma de Pagamento:</strong></td>
+                                    <td style="text-align: right;">${condicoesPagamento.forma}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Prazo de Pagamento:</strong></td>
+                                    <td style="text-align: right;">${condicoesPagamento.prazo}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: CONSIDERAÃ‡Ã•ES GERAIS -->
+                <div class="secao">
+                    <div class="secao-titulo">3. ConsideraÃ§Ãµes Gerais</div>
+                    <div class="campo-valor" style="font-size: 13px; line-height: 1.8;">
+                        <p><strong>3.1</strong> Todos os preÃ§os estÃ£o em REAL e serÃ£o considerados atÃ© a validade da proposta.</p>
+                        <p style="margin-top: 8px;"><strong>3.2</strong> O cliente deve informar a transportadora desejada, caso contrÃ¡rio, as mercadorias serÃ£o despachadas por transportadora de nosso uso.</p>
+                        <p style="margin-top: 8px;"><strong>3.3</strong> Caso a quantidade/especificaÃ§Ã£o de materiais apresentada nÃ£o seja suficiente, serÃ¡ cobrado em orÃ§amento a parte.</p>
+                        ${memoConsideracoes ? `<p style="margin-top: 8px;"><strong>3.4</strong> ${memoConsideracoes}</p>` : ''}
+                    </div>
+                </div>
+
+                <!-- SEÃ‡ÃƒO: PRAZO -->
+                ${exibirPrazoEntrega ? `
+                <div class="secao">
+                    <div class="secao-titulo">4. Prazo de Entrega / InstalaÃ§Ã£o</div>
+                    <div class="campo-valor" style="font-size: 13px;">
+                        Os equipamentos serÃ£o fornecidos no prazo mÃ¡ximo de atÃ© <strong>${escapeHtml(prazoEntregaDias)} dias</strong> apÃ³s a aprovaÃ§Ã£o da proposta. A instalaÃ§Ã£o serÃ¡ efetivada em atÃ© <strong>${escapeHtml(prazoInstalacaoDias)} dias Ãºteis</strong> apÃ³s a entrega do equipamento, sempre que o cliente cumpra todas as exigÃªncias previstas em normas brasileiras.
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- SEÃ‡ÃƒO: GARANTIA -->
+                <div class="secao">
+                    <div class="secao-titulo">5. Garantia</div>
+                    <div class="campo-valor" style="font-size: 13px;">
+                        A <strong>GARANTIA</strong> Ã© do fabricante e procederÃ¡ durante o perÃ­odo de <strong>${escapeHtml(garantiaPeriodo)}</strong>, a partir da data da emissÃ£o da nota fiscal, contra defeitos de fabricaÃ§Ã£o conforme condiÃ§Ãµes constantes no certificado de garantia do fabricante.
+                        ${garantiaVencimento ? `<br>Vencimento da garantia/contrato: <strong>${escapeHtml(garantiaVencimento)}</strong>` : ''}
+                    </div>
+                </div>
+
+                ${contratoManutencao ? `
+                <div class="secao">
+                    <div class="secao-titulo">Contrato de ManutenÃ§Ã£o</div>
+                    <div class="campo-valor" style="font-size: 13px;">
+                        Para os equipamentos ofertados, a NexoLabs coloca Ã  disposiÃ§Ã£o equipe tÃ©cnica para revisÃ£o periÃ³dica de carÃ¡ter preventivo, reprogramaÃ§Ã£o da configuraÃ§Ã£o do cliente e eventual manutenÃ§Ã£o corretiva.<br><br>
+                        <strong>* Contrato de ManutenÃ§Ã£o: ${contratoManutencao}</strong>
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- SEÃ‡ÃƒO: VALIDADE -->
+                <div class="secao">
+                    <div class="secao-titulo">6. Validade da Proposta</div>
+                    <div class="campo-valor" style="font-size: 13px; font-weight: 600; padding: 12px; background: #f4f9ff; border-left: 3px solid #1e73be;">
+                        Esta proposta Ã© vÃ¡lida por <strong>10 dias</strong> a partir da data de emissÃ£o.
+                        ${validadeTexto ? `<br>Validade atÃ©: <strong>${validadeTexto}</strong>` : ''}
+                    </div>
+                </div>
+
+                <!-- RODAPÃ‰ -->
+                <div class="documento-footer">
+                    <p><strong>Termo de Aceite</strong></p>
+                    <p>De Acordo: _____ / _____ / _____</p>
+                    <p style="margin-top: 30px;">_________________________________</p>
+                    <p style="margin-top: -10px; font-size: 12px;">Assinatura do Cliente</p>
+                    <p style="margin-top: 30px; font-size: 11px; color: #999;">
+                        Documento gerado automaticamente pelo sistema NexoLabs<br>
+                        <strong>NexoLabs TelecomunicaÃ§Ãµes - Uma empresa e muitas soluÃ§Ãµes!</strong>
+                    </p>
+                </div>
+            `;
+
+            document.getElementById('conteudo').innerHTML = html;
+        }
+
+        // Carregar quando a pÃ¡gina estiver pronta
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', carregarProposta);
+        } else {
+            carregarProposta();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propostas - NexoLabs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/logo-empresa.png" alt="NexoLabs" class="logo-image">
+                    <div class="logo-text">
+                        <h1>NexoLabs</h1>
+                        <p class="logo-subtitle">SoluÃ§Ãµes que conectam ao futuro</p>
+                    </div>
+                </div>
+                <p class="tagline">MÃ³dulo comercial e financeiro de propostas</p>
+            </div>
+            <nav class="header-nav">
+                <a href="inicio.html" class="nav-link">InÃ­cio</a>
+                <a href="index.html" class="nav-link">Ordens de Servico</a>
+                <a href="propostas.html" class="nav-link active">Propostas</a>
+                <a href="dashboard.html" class="nav-link">Dashboards</a>
+                <a href="quadro.html" class="nav-link">Quadro</a>
+            </nav>
+            <div class="header-info">
+                <span class="api-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">verificando...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="indicators-section">
+                <h2 class="section-title">Resumo Comercial</h2>
+                <div class="indicators-grid proposals-summary-grid proposals-summary-counts">
+                    <div class="indicator-card"><div class="card-content"><p class="card-label">Total</p><p class="card-value" id="sumTotal">0</p></div></div>
+                    <div class="indicator-card"><div class="card-content"><p class="card-label">Enviadas</p><p class="card-value" id="sumEnviadas">0</p></div></div>
+                    <div class="indicator-card"><div class="card-content"><p class="card-label">Aprovadas</p><p class="card-value" id="sumAprovadas">0</p></div></div>
+                    <div class="indicator-card"><div class="card-content"><p class="card-label">Reprovadas</p><p class="card-value" id="sumReprovadas">0</p></div></div>
+                    <div class="indicator-card"><div class="card-content"><p class="card-label">Canceladas</p><p class="card-value" id="sumCanceladas">0</p></div></div>
+                </div>
+
+                <div class="indicators-grid proposals-summary-grid proposals-summary-values" style="margin-top: 14px;">
+                    <div class="indicator-card proposal-values-card">
+                        <div class="card-content proposal-values-content">
+                            <div class="proposal-values-row">
+                                <p class="card-label">Valor Aprovado</p>
+                                <p class="card-value proposal-money" id="sumValorAprovado">R$ 0,00</p>
+                            </div>
+                            <div class="proposal-values-divider" role="presentation"></div>
+                            <div class="proposal-values-row">
+                                <p class="card-label">Valor Total</p>
+                                <p class="card-value proposal-money" id="sumValorTotal">R$ 0,00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filters-section">
+                <h2 class="section-title">Filtros</h2>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="filterNumeroProposta">Numero da Proposta</label>
+                        <div class="search-box">
+                            <input type="text" id="filterNumeroProposta" class="search-input" placeholder="Digite o numero da proposta..." autocomplete="off">
+                            <ul id="filterNumeroPropostaList" class="search-dropdown" style="display: none;"></ul>
+                        </div>
+                        <button type="button" class="filter-clear-button filter-clear-inline" data-clear-target="filterNumeroProposta">Limpar numero</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterCliente">Cliente</label>
+                        <div class="search-box">
+                            <input type="text" id="filterCliente" class="search-input" placeholder="Digite para buscar cliente..." autocomplete="off">
+                            <input type="hidden" id="filterClienteId" value="">
+                            <ul id="filterClienteList" class="search-dropdown" style="display: none;"></ul>
+                        </div>
+                        <button type="button" class="filter-clear-button filter-clear-inline" data-clear-target="filterCliente" data-clear-hidden="filterClienteId">Limpar cliente</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterTecnico">Responsavel</label>
+                        <div class="search-box">
+                            <input type="text" id="filterTecnico" class="search-input" placeholder="Digite para buscar responsavel..." autocomplete="off">
+                            <input type="hidden" id="filterTecnicoId" value="">
+                            <ul id="filterTecnicoList" class="search-dropdown" style="display: none;"></ul>
+                        </div>
+                        <button type="button" class="filter-clear-button filter-clear-inline" data-clear-target="filterTecnico" data-clear-hidden="filterTecnicoId">Limpar responsavel</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterStatus">Status</label>
+                        <div class="filter-input-with-clear">
+                            <input type="text" id="filterStatus" class="filter-input" list="proposalStatusList" placeholder="Digite para buscar status...">
+                            <button type="button" class="filter-clear-button" data-clear-target="filterStatus">Limpar</button>
+                        </div>
+                        <datalist id="proposalStatusList">
+                            <option value="EM ABERTO"></option>
+                            <option value="ENVIADA"></option>
+                            <option value="APROVADA"></option>
+                            <option value="REPROVADA"></option>
+                            <option value="CANCELADA"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterTipoProposta">Tipo</label>
+                        <div class="filter-input-with-clear">
+                            <select id="filterTipoProposta" class="filter-input">
+                                <option value="">Todos</option>
+                                <option value="instalacao">InstalaÃ§Ã£o</option>
+                                <option value="manutencao">ManutenÃ§Ã£o</option>
+                                <option value="locacao">LocaÃ§Ã£o</option>
+                            </select>
+                            <button type="button" class="filter-clear-button" data-clear-target="filterTipoProposta">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterDataInicio">Data Inicial</label>
+                        <div class="filter-input-with-clear">
+                            <input type="date" id="filterDataInicio" class="filter-input">
+                            <button type="button" class="filter-clear-button" data-clear-target="filterDataInicio">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterDataFim">Data Final</label>
+                        <div class="filter-input-with-clear">
+                            <input type="date" id="filterDataFim" class="filter-input">
+                            <button type="button" class="filter-clear-button" data-clear-target="filterDataFim">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button id="btnBuscar" class="btn btn-primary">Buscar</button>
+                        <button id="btnLimpar" class="btn btn-secondary">Limpar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="orders-section">
+                <div class="section-actions">
+                    <h2 class="section-title">Propostas</h2>
+                    <button id="btnBaixarLayout" class="btn btn-secondary">Baixar modelo</button>
+                </div>
+
+                <div id="feedbackMessage" class="message-box" style="display: none;">
+                    <p id="feedbackText"></p>
+                </div>
+
+                <div class="proposal-list-total-bar">
+                    <span>Total das propostas listadas</span>
+                    <strong id="listValorTotal">R$ 0,00</strong>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="orders-table proposals-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Numero</th>
+                                <th>Cliente</th>
+                                <th>Consultor Tecnico</th>
+                                <th>Criado por</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Desconto</th>
+                                <th>Status</th>
+                                <th>Descricao</th>
+                                <th>Acao</th>
+                            </tr>
+                        </thead>
+                        <tbody id="propostasTableBody">
+                            <tr><td colspan="11" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dashboard de Ordens de Servico. Desenvolvido para NexoLabs</p>
+            <p class="footer-version">v1.2.1 | Consulta de Propostas</p>
+        </div>
+    </footer>
+
+    <script src="propostas.js"></script>
+</body>
+</html>

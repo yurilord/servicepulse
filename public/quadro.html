@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro - NexoLabs</title>
+    <link rel="stylesheet" href="style.css?v=20260505-quadro-04">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/logo-empresa.png" alt="NexoLabs" class="logo-image">
+                    <div class="logo-text">
+                        <h1>NexoLabs</h1>
+                        <p class="logo-subtitle">Solucoes que conectam ao futuro</p>
+                    </div>
+                </div>
+                <p class="tagline">Quadro negro de anotacoes</p>
+            </div>
+            <nav class="header-nav">
+                <a href="inicio.html" class="nav-link">Inicio</a>
+                <a href="index.html" class="nav-link">Ordens de Servico</a>
+                <a href="propostas.html" class="nav-link">Propostas</a>
+                <a href="dashboard.html" class="nav-link">Dashboards</a>
+                <a href="quadro.html" class="nav-link active">Quadro</a>
+            </nav>
+            <div class="header-info">
+                <span class="api-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">online</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="quadro quadro-blackboard-page">
+                <div class="quadro-header">
+                    <div class="quadro-heading">
+                        <h2 class="section-title">Quadro do mes</h2>
+                        <p>Anotacoes mensais</p>
+                    </div>
+                    <div class="quadro-actions">
+                        <label class="quadro-search" for="searchNotes">
+                            <span>Buscar anotacao</span>
+                            <input id="searchNotes" class="filter-input" type="text" placeholder="Buscar por titulo, mes ou texto...">
+                        </label>
+                        <div class="quadro-action-buttons">
+                            <button id="btnNewNote" class="btn btn-primary">Nova anotacao</button>
+                            <button id="btnDeleteNote" class="btn btn-secondary" disabled>Excluir</button>
+                            <button id="btnFullscreen" class="btn btn-secondary" type="button">Tela cheia</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quadro-grid">
+                    <aside class="quadro-list">
+                        <div class="quadro-list-header">
+                            <span>Anotacoes</span>
+                            <strong id="notesCounter">0</strong>
+                        </div>
+                        <div id="notesList" class="notes-list"></div>
+                    </aside>
+
+                    <section class="quadro-editor quadro-blackboard-editor">
+                        <div class="quadro-toolbar">
+                            <div class="editor-row">
+                                <label class="campo-label" for="noteMonth">Mes</label>
+                                <input id="noteMonth" class="filter-input" type="month" disabled>
+                            </div>
+                            <div class="editor-row quadro-title-control">
+                                <label class="campo-label" for="noteTitle">Titulo</label>
+                                <input id="noteTitle" class="filter-input" type="text" placeholder="Ex: Prioridades, lembretes, metas..." disabled>
+                            </div>
+                            <div class="editor-row">
+                                <label class="campo-label" for="noteFontSize">Tamanho</label>
+                                <input id="noteFontSize" class="filter-input" type="number" min="14" max="56" step="1" disabled>
+                            </div>
+                            <div class="editor-row">
+                                <label class="campo-label" for="noteColor">Cor</label>
+                                <input id="noteColor" class="color-input" type="color" disabled>
+                            </div>
+                        </div>
+
+                        <div class="blackboard-shell">
+                            <textarea id="noteContent" class="blackboard-textarea" placeholder="Escreva aqui as coisas do mes, lembretes e anotacoes importantes..." disabled></textarea>
+                        </div>
+
+                        <div class="editor-footer">
+                            <span id="saveStatus" class="save-status">Nenhuma anotacao selecionada</span>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ServicePulse. Desenvolvido para NexoLabs</p>
+            <p class="footer-version">Quadro | v1.3.0</p>
+        </div>
+    </footer>
+
+    <script src="quadro.js?v=20260505-quadro-04"></script>
+</body>
+</html>

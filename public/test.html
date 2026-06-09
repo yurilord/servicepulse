@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Diagnostico - ServicePulse</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1a3a52;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1a3a52;
+            padding-bottom: 10px;
+        }
+        .test {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #ccc;
+            border-radius: 4px;
+        }
+        .test.success {
+            background: #d4edda;
+            border-color: #4caf50;
+        }
+        .test.error {
+            background: #f8d7da;
+            border-color: #f44336;
+        }
+        .test.loading {
+            background: #e2f3ff;
+            border-color: #2196f3;
+        }
+        .test h3 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon { font-size: 18px; }
+        .response {
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+        button {
+            background: #1a3a52;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #0f2437;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diagnostico - ServicePulse</h1>
+
+        <div id="tests"></div>
+
+        <button id="runTestsButton">Executar Testes</button>
+        <button id="backButton" style="margin-left: 10px; background: #666;">Voltar para Dashboard</button>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        const testsContainer = document.getElementById('tests');
+        const runTestsButton = document.getElementById('runTestsButton');
+        const backButton = document.getElementById('backButton');
+        let testCounter = 0;
+
+        const ICONS = {
+            loading: '...',
+            success: 'OK',
+            error: 'ERRO',
+            warning: 'AVISO'
+        };
+
+        function createResponseNode(response) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'response';
+
+            const pre = document.createElement('pre');
+            pre.textContent = JSON.stringify(response, null, 2);
+            wrapper.appendChild(pre);
+
+            return wrapper;
+        }
+
+        function createTest(name, status, message, response = null) {
+            const testId = `test-${testCounter++}`;
+            const testDiv = document.createElement('div');
+            const title = document.createElement('h3');
+            const icon = document.createElement('span');
+            const description = document.createElement('p');
+
+            testDiv.id = testId;
+            testDiv.className = `test ${status}`;
+
+            icon.className = 'icon';
+            icon.textContent = ICONS[status] || '?';
+
+            title.appendChild(icon);
+            title.appendChild(document.createTextNode(` ${name}`));
+            description.textContent = message;
+
+            testDiv.appendChild(title);
+            testDiv.appendChild(description);
+
+            if (response) {
+                testDiv.appendChild(createResponseNode(response));
+            }
+
+            testsContainer.appendChild(testDiv);
+            return testId;
+        }
+
+        function updateTest(testId, status, message, response = null) {
+            const testDiv = document.getElementById(testId);
+            if (!testDiv) return;
+
+            const title = testDiv.querySelector('h3');
+            const description = testDiv.querySelector('p');
+            const oldResponse = testDiv.querySelector('.response');
+
+            testDiv.className = `test ${status}`;
+
+            if (title) {
+                title.textContent = `${ICONS[status] || '?'} ${title.textContent.replace(/^(...|OK|ERRO|AVISO)\s/, '')}`;
+            }
+
+            if (description) {
+                description.textContent = message;
+            }
+
+            if (oldResponse) {
+                oldResponse.remove();
+            }
+
+            if (response) {
+                testDiv.appendChild(createResponseNode(response));
+            }
+        }
+
+        async function testEndpoint(name, endpoint) {
+            const testId = createTest(name, 'loading', `Testando ${endpoint}...`);
+
+            try {
+                const response = await fetch(`${API_URL}${endpoint}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    updateTest(testId, 'error', `Falha com status ${response.status}`, data);
+                    return;
+                }
+
+                updateTest(testId, 'success', `Endpoint ${endpoint} respondeu com sucesso`, data);
+            } catch (error) {
+                updateTest(testId, 'error', error.message);
+            }
+        }
+
+        async function runTests() {
+            testCounter = 0;
+            while (testsContainer.firstChild) {
+                testsContainer.removeChild(testsContainer.firstChild);
+            }
+
+            // Testes originais
+            await testEndpoint('Health Check', '/health');
+            await testEndpoint('Tecnicos', '/tecnicos');
+            await testEndpoint('Clientes', '/clientes');
+            await testEndpoint('Resumo', '/resumo');
+            await testEndpoint('Ordens de Servico', '/os?limite=5');
+
+            // Testes do Dashboard
+            console.log('\n=== TESTANDO ENDPOINTS DO DASHBOARD ===\n');
+            await testEndpoint('Dashboard Status', '/dashboard/status');
+            await testEndpoint('Dashboard Tecnicos', '/dashboard/tecnicos');
+            await testEndpoint('Dashboard Clientes', '/dashboard/clientes');
+            await testEndpoint('Dashboard PerÃ­odo', '/dashboard/periodo');
+            await testEndpoint('ServicePulse PerÃ­odo', '/dashboard/os/periodo');
+            await testEndpoint('Dashboard Produtividade', '/dashboard/produtividade');
+            await testEndpoint('Dashboard Resumo Executivo', '/dashboard/resumo-executivo');
+        }
+
+        runTestsButton.addEventListener('click', runTests);
+        backButton.addEventListener('click', () => {
+            window.location.href = '/';
+        });
+
+        runTests();
+    </script>
+</body>
+</html>

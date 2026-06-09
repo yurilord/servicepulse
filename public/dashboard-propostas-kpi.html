@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propostas do KPI - NexoLabs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/logo-empresa.png" alt="NexoLabs" class="logo-image">
+                    <div class="logo-text">
+                        <h1>NexoLabs</h1>
+                        <p class="logo-subtitle">Solucoes que conectam ao futuro</p>
+                    </div>
+                </div>
+            <p class="tagline">Propostas e OS vinculadas aos indicadores</p>
+            </div>
+            <nav class="header-nav">
+                <a href="inicio.html" class="nav-link">Inicio</a>
+                <a href="index.html" class="nav-link">Ordens de Servico</a>
+                <a href="propostas.html" class="nav-link">Propostas</a>
+                <a href="dashboard.html" class="nav-link active">Dashboards</a>
+                <a href="quadro.html" class="nav-link">Quadro</a>
+            </nav>
+            <div class="header-info">
+                <span class="api-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">verificando...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="filters-section kpi-detail-hero">
+                <div>
+                    <p class="kpi-detail-eyebrow">Detalhamento do KPI</p>
+                    <h2 class="section-title" id="detailTitle">Propostas</h2>
+                    <p class="kpi-detail-description" id="detailDescription">Carregando registros vinculados ao indicador.</p>
+                </div>
+                <a class="btn btn-secondary" href="dashboard.html">Voltar ao dashboard</a>
+            </section>
+
+            <section class="indicators-section">
+                <div class="indicators-grid proposals-summary-grid">
+                    <div class="indicator-card">
+                        <div class="card-content">
+                            <p class="card-label">Total de Registros</p>
+                            <p class="card-value" id="detailTotal">0</p>
+                        </div>
+                    </div>
+                    <div class="indicator-card">
+                        <div class="card-content">
+                            <p class="card-label">Valor Total</p>
+                            <p class="card-value proposal-money" id="detailValorTotal">R$ 0</p>
+                        </div>
+                    </div>
+                    <div class="indicator-card">
+                        <div class="card-content">
+                            <p class="card-label">Valor Propostas</p>
+                            <p class="card-value proposal-money" id="detailValorPropostas">R$ 0</p>
+                        </div>
+                    </div>
+                    <div class="indicator-card">
+                        <div class="card-content">
+                            <p class="card-label">Valor OS</p>
+                            <p class="card-value proposal-money" id="detailValorOs">R$ 0</p>
+                        </div>
+                    </div>
+                    <div class="indicator-card">
+                        <div class="card-content">
+                            <p class="card-label">Periodo</p>
+                            <p class="card-value kpi-period-value" id="detailPeriodo">--</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="orders-section">
+                <div class="section-actions">
+                    <h2 class="section-title">Lista de Propostas e OS</h2>
+                    <div class="kpi-detail-actions">
+                        <button id="btnAnterior" class="btn btn-secondary" type="button">Anterior</button>
+                        <span id="pageInfo" class="kpi-page-info">Pagina 1</span>
+                        <button id="btnProxima" class="btn btn-secondary" type="button">Proxima</button>
+                    </div>
+                </div>
+
+                <div id="feedbackMessage" class="message-box" style="display: none;">
+                    <p id="feedbackText"></p>
+                </div>
+
+                <div class="proposal-list-total-bar">
+                    <span>Total dos registros listados</span>
+                    <strong id="detailListValorTotal">R$ 0,00</strong>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="orders-table proposals-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipo</th>
+                                <th>Numero</th>
+                                <th>Cliente</th>
+                                <th>Consultor Tecnico</th>
+                                <th>Criado por</th>
+                                <th>Data Referencia</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Descricao</th>
+                                <th>Acao</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailTableBody">
+                            <tr><td colspan="11" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dashboard de Ordens de Servico. Desenvolvido para NexoLabs</p>
+            <p class="footer-version">v1.2.2 | Detalhe de KPIs</p>
+        </div>
+    </footer>
+
+    <script src="dashboard-propostas-kpi.js?v=20260513-os-meta"></script>
+</body>
+</html>

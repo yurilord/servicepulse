@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboards - NexoLabs</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/logo-empresa.png" alt="NexoLabs" class="logo-image">
+                    <div class="logo-text">
+                        <h1>NexoLabs</h1>
+                        <p class="logo-subtitle">SoluÃ§Ãµes que conectam ao futuro</p>
+                    </div>
+                </div>
+                <p class="tagline">VisÃ£o executiva, comercial e operacional</p>
+            </div>
+            <nav class="header-nav">
+                <a href="inicio.html" class="nav-link">InÃ­cio</a>
+                <a href="index.html" class="nav-link">Ordens de Servico</a>
+                <a href="propostas.html" class="nav-link">Propostas</a>
+                <a href="dashboard.html" class="nav-link active">Dashboards</a>
+                <a href="quadro.html" class="nav-link">Quadro</a>
+            </nav>
+            <div class="header-info">
+                <span class="api-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">verificando...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="annual-goal-section">
+                <div class="annual-goal-card dashboard-kpi-link" data-kpi-proposals="meta_anual" title="Ver propostas da meta anual">
+                    <div class="annual-goal-main">
+                        <div>
+                            <h2>Meta Anual</h2>
+                            <p class="annual-goal-value" id="execMetaAnual">R$ 3.000.000</p>
+                        </div>
+                        <div class="annual-goal-progress">
+                            <span id="execMetaAnualProgress"></span>
+                        </div>
+                    </div>
+                    <div class="annual-goal-stats">
+                        <span>Realizado: <strong id="execAnualRealizado">R$ 0</strong></span>
+                        <span>OS no ano: <strong id="execAnualOsValor">R$ 0</strong></span>
+                        <span>Falta: <strong id="execAnualFalta">R$ 0</strong></span>
+                        <span><strong id="execAnualPercentual">0%</strong> realizado</span>
+                        <span>Periodo: <strong id="execAnualPeriodo">--</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="meta-section">
+                <div class="report-section-heading">
+                    <div>
+                        <h2 class="section-title">Meta Trimestral</h2>
+                        <p class="report-filter-description">Acompanhamento isolado por trimestre do ano, considerando propostas aprovadas pelo valor liquido.</p>
+                    </div>
+                    <label class="filter-group filter-group-inline" for="reportQuarter">
+                        <span>Trimestre da Meta</span>
+                        <select id="reportQuarter" class="filter-input">
+                            <option value="">Automatico</option>
+                            <option value="1">1T - Jan a Mar</option>
+                            <option value="2">2T - Abr a Jun</option>
+                            <option value="3">3T - Jul a Set</option>
+                            <option value="4">4T - Out a Dez</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="meta-grid">
+                    <div class="meta-card meta-card-wide dashboard-kpi-link" id="execMetaProgressCard" data-kpi-proposals="meta_trimestral" title="Ver propostas aprovadas do trimestre">
+                        <div>
+                            <h3>Aprovadas Faturadas</h3>
+                            <p class="meta-value" id="execMetaTotalPropostas">0</p>
+                            <div class="meta-breakdown">
+                                <span>Total trimestre: <strong id="execMetaTotalTrimestre">0</strong></span>
+                                <span>Em andamento: <strong id="execEmAndamento">0</strong></span>
+                                <span>Canceladas: <strong id="execCanceladas">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="meta-card dashboard-kpi-link" data-kpi-proposals="meta_trimestral" title="Ver propostas aprovadas do trimestre">
+                        <h3>Meta Trimestral</h3>
+                        <p class="meta-value" id="execMetaTrimestral">R$ 750.000</p>
+                        <div class="meta-progress">
+                            <span id="execMetaProgress"></span>
+                        </div>
+                        <p class="meta-subtitle"><span id="execMetaPercentual">0%</span> realizado</p>
+                        <p class="meta-subtitle">Falta: <span id="execFaltaMetaResumo">R$ 0</span></p>
+                    </div>
+                    <div class="meta-card dashboard-kpi-link" data-kpi-proposals="meta_trimestral" title="Ver propostas aprovadas do trimestre">
+                        <h3>Feito Ate Agora</h3>
+                        <p class="meta-value" id="execRealizadoTotal">R$ 0</p>
+                        <div class="meta-breakdown">
+                            <span>Produto: <strong id="execTotalProduto">R$ 0</strong></span>
+                            <span>Servico: <strong id="execTotalServico">R$ 0</strong></span>
+                            <span>OS na meta: <strong id="execTotalOsValor">R$ 0</strong></span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <h3>Falta Para Meta Trimestral</h3>
+                        <p class="meta-value" id="execFaltaMeta">R$ 0</p>
+                        <p class="meta-subtitle" id="execMetaSaldo">Saldo: R$ 0</p>
+                        <p class="meta-subtitle">Periodo: <span id="execMetaPeriodo">--</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="report-filter-section">
+                <div class="report-filter-header">
+                    <div>
+                        <h2 class="section-title">Painel Gerencial</h2>
+                        <p class="report-filter-description">Filtre por mes ou periodo para acompanhar propostas, ordens de servico e conversao comercial.</p>
+                    </div>
+                    <div class="report-filter-actions">
+                        <label class="filter-group filter-group-inline" for="reportMonth">
+                            <span>Mes de Referencia</span>
+                            <input type="month" id="reportMonth" class="filter-input">
+                        </label>
+                        <label class="filter-group filter-group-inline" for="reportDateStart">
+                            <span>Data Inicial</span>
+                            <input type="date" id="reportDateStart" class="filter-input">
+                        </label>
+                        <label class="filter-group filter-group-inline" for="reportDateEnd">
+                            <span>Data Final</span>
+                            <input type="date" id="reportDateEnd" class="filter-input">
+                        </label>
+                        <button id="btnAplicar" class="btn btn-primary">Aplicar</button>
+                        <button id="btnPresentation" class="btn btn-secondary" type="button">Apresentar KPIs</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resumo-section">
+                <div class="report-section-heading">
+                    <h2 class="section-title">KPIs Gerenciais</h2>
+                    <span class="report-chip" id="reportReference">Mes atual</span>
+                </div>
+                <div class="resumo-grid">
+                    <div class="resumo-card dashboard-kpi-link" data-kpi-proposals="total_propostas" title="Ver propostas deste KPI">
+                        <h3>Total de Propostas</h3>
+                        <p class="resumo-value" id="execTotalPropostas">0</p>
+                        <p class="resumo-subtitle">Valor total: <span id="execValorTotal">R$ 0</span></p>
+                    </div>
+                    <div class="resumo-card dashboard-kpi-link" data-kpi-proposals="valor_aprovado" title="Ver propostas aprovadas e OS com valor deste KPI">
+                        <h3>Valor Aprovado</h3>
+                        <p class="resumo-value" id="execValorAprovado">R$ 0</p>
+                        <p class="resumo-subtitle">Conversao: <span id="execConversao">0%</span></p>
+                        <div class="resumo-breakdown">
+                            <span>Fechadas: <strong id="execFechadas">0</strong></span>
+                            <span>Abertas: <strong id="execAbertas">0</strong></span>
+                            <span>Canceladas: <strong id="execCanceladasKpi">0</strong></span>
+                            <span>OS no filtro: <strong id="execValorAprovadoOs">R$ 0</strong></span>
+                        </div>
+                    </div>
+                    <div class="resumo-card dashboard-kpi-link" data-kpi-proposals="valor_aprovado" title="Ver produtos vendidos no periodo">
+                        <h3>Produto Vendido</h3>
+                        <p class="resumo-value" id="execProdutoVendido">R$ 0</p>
+                        <p class="resumo-subtitle">Propostas aprovadas no filtro</p>
+                    </div>
+                    <div class="resumo-card dashboard-kpi-link" data-kpi-proposals="valor_aprovado" title="Ver servicos vendidos no periodo">
+                        <h3>Servico Vendido</h3>
+                        <p class="resumo-value" id="execServicoVendido">R$ 0</p>
+                        <p class="resumo-subtitle">Propostas aprovadas no filtro</p>
+                    </div>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card dashboard-kpi-link" data-kpi-proposals="valor_aprovado" title="Ver propostas aprovadas"><h3>Taxa de Aprovacao</h3><p class="kpi-value" id="kpiTaxaAprovacao">0%</p><p class="kpi-subtitle">Aprovadas sobre propostas do periodo</p></div>
+                    <div class="kpi-card dashboard-kpi-link" data-kpi-proposals="valor_aprovado" title="Ver propostas aprovadas"><h3>Ticket Medio Aprovado</h3><p class="kpi-value" id="kpiTicketMedio">R$ 0</p><p class="kpi-subtitle">Valor liquido por proposta aprovada</p></div>
+                    <div class="kpi-card dashboard-kpi-link" data-kpi-proposals="pipeline" title="Ver propostas em pipeline"><h3>Pipeline Em Andamento</h3><p class="kpi-value" id="kpiPipeline">R$ 0</p><p class="kpi-subtitle"><span id="kpiPipelineQtd">0</span> propostas abertas/enviadas</p></div>
+                    <div class="kpi-card dashboard-kpi-link" data-kpi-proposals="pipeline" title="Ver propostas em pipeline"><h3>Cobertura da Meta</h3><p class="kpi-value" id="kpiCoberturaMeta">0.0x</p><p class="kpi-subtitle">Pipeline dividido pela meta trimestral</p></div>
+                </div>
+            </section>
+
+            <section class="module-section">
+                <div class="report-section-heading">
+                    <h2 class="section-title">Dashboard de Propostas</h2>
+                    <span class="module-chip">Comercial e Financeiro</span>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Status das Propostas</h2>
+                        <canvas id="chartProposalStatus" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Aprovadas x Canceladas - Quantidade</h2>
+                        <canvas id="chartProposalBalanceQty" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Aprovadas x Canceladas - Valor</h2>
+                        <canvas id="chartProposalBalanceValue" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Propostas por Cliente - Quantidade</h2>
+                        <canvas id="chartProposalClientsQty" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Propostas por Cliente - Valor</h2>
+                        <canvas id="chartProposalClientsValue" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Propostas por Responsavel - Quantidade</h2>
+                        <canvas id="chartProposalTechsQty" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Propostas por Responsavel - Valor</h2>
+                        <canvas id="chartProposalTechsValue" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Evolucao das Propostas - Quantidade</h2>
+                        <canvas id="chartProposalPeriodQty" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section graficos-section-wide">
+                    <div class="grafico-container grafico-container-featured">
+                        <h2 class="grafico-title">Evolucao das Propostas - Valor</h2>
+                        <canvas id="chartProposalPeriodValue" height="110"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module-section">
+                <div class="report-section-heading">
+                    <h2 class="section-title">Dashboard de Ordens de Servico</h2>
+                    <span class="module-chip module-chip-operational">Operacional</span>
+                </div>
+                <div class="kpi-grid kpi-grid-operational">
+                    <div class="kpi-card dashboard-kpi-link" data-kpi-proposals="os_com_proposta" title="Ver propostas que geraram OS"><h3>Total de OS</h3><p class="kpi-value" id="execTotalOs">0</p><p class="kpi-subtitle">OS abertas: <span id="execOsAbertas">0</span></p></div>
+                    <div class="kpi-card"><h3>Backlog de OS</h3><p class="kpi-value" id="kpiBacklogOs">0</p><p class="kpi-subtitle">OS abertas ou em andamento</p></div>
+                    <div class="kpi-card"><h3>OS Concluidas</h3><p class="kpi-value" id="kpiOsConcluidas">0</p><p class="kpi-subtitle">Concluidas no periodo filtrado</p></div>
+                    <div class="kpi-card"><h3>Tempo Medio de Resolucao</h3><p class="kpi-value" id="kpiTempoResolucao">0h</p><p class="kpi-subtitle">Media entre abertura e conclusao</p></div>
+                    <div class="kpi-card"><h3>OS Sem Inicio</h3><p class="kpi-value" id="kpiOsSemInicio">0</p><p class="kpi-subtitle">Abertas/em andamento sem data de inicio</p></div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Status das OS</h2>
+                        <canvas id="chartOsStatus" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">OS por Status - Valor</h2>
+                        <canvas id="chartOsStatusValue" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">OS por Tecnico - Quantidade</h2>
+                        <canvas id="chartOsTechsQty" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">OS por Tecnico - Valor</h2>
+                        <canvas id="chartOsTechsValue" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">OS por Cliente - Quantidade</h2>
+                        <canvas id="chartOsClientsQty" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">OS por Cliente - Valor</h2>
+                        <canvas id="chartOsClientsValue" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="graficos-section">
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Evolucao das OS - Quantidade</h2>
+                        <canvas id="chartOsPeriodQty" height="100"></canvas>
+                    </div>
+                    <div class="grafico-container">
+                        <h2 class="grafico-title">Evolucao das OS - Valor</h2>
+                        <canvas id="chartOsPeriodValue" height="100"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dashboard de Ordens de Servico. Desenvolvido para NexoLabs</p>
+            <p class="footer-version">v1.2.0 | Dashboards por Modulo</p>
+        </div>
+    </footer>
+
+    <script src="dashboard.js?v=20260513-slides-divididos"></script>
+</body>
+</html>

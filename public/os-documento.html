@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordem de Servico - NexoLabs</title>
+    <link rel="stylesheet" href="style.css?v=20260505-os-actions-02">
+    <style>
+        body { background: #f4f7fa; }
+        .os-document { max-width: 980px; margin: 28px auto; background: #fff; border: 1px solid #dfe7ee; border-radius: 12px; box-shadow: 0 18px 42px rgba(23,56,77,.14); overflow: hidden; }
+        .os-doc-header { display: flex; justify-content: space-between; gap: 24px; padding: 30px 34px; border-bottom: 1px solid rgba(255,255,255,.18); background: linear-gradient(135deg, #17384d 0%, #1f7a8c 64%, #2fb95d 100%); color: #fff; }
+        .os-doc-brand { display: flex; gap: 16px; align-items: center; }
+        .os-doc-brand img { width: 78px; height: auto; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.94); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+        .os-doc-brand h1 { color: #fff; font-size: 26px; margin: 0 0 5px; }
+        .os-doc-brand p, .os-doc-meta p { color: rgba(255,255,255,.82); margin: 2px 0; }
+        .os-doc-meta { text-align: right; }
+        .os-doc-meta strong { color: #fff; }
+        .os-doc-body { padding: 28px 32px 34px; display: grid; gap: 24px; }
+        .os-doc-section h2 { color: #17384d; font-size: 15px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+        .os-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .os-doc-field { border: 1px solid #e5edf2; border-radius: 8px; padding: 12px; background: #fbfcfd; }
+        .os-doc-field span { display: block; color: #607282; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+        .os-doc-field strong, .os-doc-field p { color: #17384d; margin: 0; line-height: 1.45; }
+        .os-doc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .os-doc-table th, .os-doc-table td { border: 1px solid #e4ebf1; padding: 10px; text-align: left; }
+        .os-doc-table th { background: #f5f8fa; color: #17384d; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+        .text-right { text-align: right !important; }
+        .os-doc-actions { max-width: 980px; margin: 18px auto 0; display: flex; justify-content: flex-end; gap: 10px; }
+        @media print { .os-doc-actions { display:none; } body { background: #fff; } .os-document { box-shadow:none; margin:0; max-width:none; border:0; } }
+        @media (max-width: 720px) { .os-doc-header, .os-doc-grid { grid-template-columns: 1fr; display: grid; } .os-doc-meta { text-align: left; } }
+    </style>
+</head>
+<body>
+    <div class="os-doc-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.close()">Fechar</button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+    <main id="documentRoot" class="os-document">
+        <div style="padding: 34px; text-align: center; color: #607282;">Carregando ordem de servico...</div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const root = document.getElementById('documentRoot');
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatDate(value) {
+            if (!value) return '-';
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? '-' : date.toLocaleDateString('pt-BR');
+        }
+
+        function statusLabel(status) {
+            return ({ A: 'Aberta', E: 'Em Andamento', F: 'Concluida', C: 'Cancelada' })[status] || status || '-';
+        }
+
+        function renderItems(items, emptyColspan) {
+            if (!items || !items.length) {
+                return `<tr><td colspan="${emptyColspan}" style="text-align:center;color:#607282;">Nenhum item cadastrado.</td></tr>`;
+            }
+            return items.map((item) => `
+                <tr>
+                    <td>${escapeHtml(item.descricao || '-')}</td>
+                    <td class="text-right">${Number(item.quantidade || 0).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function render(order) {
+            document.title = `OS ${order.numero_os || ''} - NexoLabs`;
+            root.innerHTML = `
+                <header class="os-doc-header">
+                    <div class="os-doc-brand">
+                        <img src="images/logo-empresa.png" alt="NexoLabs">
+                        <div>
+                            <h1>Ordem de Servico</h1>
+                            <p>Documento operacional NexoLabs</p>
+                        </div>
+                    </div>
+                    <div class="os-doc-meta">
+                        <p><strong>OS:</strong> ${escapeHtml(order.numero_os || '-')}</p>
+                        <p><strong>Proposta:</strong> ${escapeHtml(order.numero_proposta || '-')}</p>
+                        <p><strong>Status:</strong> ${escapeHtml(statusLabel(order.status))}</p>
+                    </div>
+                </header>
+                <div class="os-doc-body">
+                    <section class="os-doc-section">
+                        <h2>Dados Gerais</h2>
+                        <div class="os-doc-grid">
+                            <div class="os-doc-field"><span>Cliente</span><strong>${escapeHtml(order.cliente_nome || '-')}</strong></div>
+                            <div class="os-doc-field"><span>Tecnico</span><strong>${escapeHtml(order.tecnico_nome || '-')}</strong></div>
+                            <div class="os-doc-field"><span>Data de Abertura</span><strong>${formatDate(order.data_abertura)}</strong></div>
+                            <div class="os-doc-field"><span>Data Agendada/Inicio</span><strong>${formatDate(order.data_agendada)}</strong></div>
+                        </div>
+                    </section>
+                    <section class="os-doc-section">
+                        <h2>Servico Solicitado</h2>
+                        <div class="os-doc-field"><p>${escapeHtml(order.descricao || 'Sem descricao informada.')}</p></div>
+                    </section>
+                    <section class="os-doc-section">
+                        <h2>Servico Executado</h2>
+                        <div class="os-doc-field"><p>${escapeHtml(order.serv_executado || 'Sem execucao registrada.')}</p></div>
+                    </section>
+                    <section class="os-doc-section">
+                        <h2>Produtos</h2>
+                        <table class="os-doc-table">
+                            <thead><tr><th>Descricao</th><th class="text-right">Qtd</th></tr></thead>
+                            <tbody>${renderItems(order.itens?.produtos, 2)}</tbody>
+                        </table>
+                    </section>
+                    <section class="os-doc-section">
+                        <h2>Servicos</h2>
+                        <table class="os-doc-table">
+                            <thead><tr><th>Descricao</th><th class="text-right">Qtd</th></tr></thead>
+                            <tbody>${renderItems(order.itens?.servicos, 2)}</tbody>
+                        </table>
+                    </section>
+                </div>
+            `;
+        }
+
+        if (!id) {
+            root.innerHTML = '<div style="padding:34px;text-align:center;color:#c0392b;">ID da OS nao informado.</div>';
+        } else {
+            fetch(`/api/os/${encodeURIComponent(id)}`)
+                .then((response) => response.json())
+                .then((payload) => {
+                    if (!payload.success) throw new Error(payload.message || 'OS nao encontrada');
+                    render(payload.data);
+                })
+                .catch((error) => {
+                    root.innerHTML = `<div style="padding:34px;text-align:center;color:#c0392b;">${escapeHtml(error.message)}</div>`;
+                });
+        }
+    </script>
+</body>
+</html>

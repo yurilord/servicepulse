@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Chart.js</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        canvas { border: 1px solid #ccc; }
+        h1 { color: #333; }
+        #status { margin: 20px 0; padding: 10px; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Teste Chart.js + API Dashboard</h1>
+        <div id="status">Carregando...</div>
+        <canvas id="testChart" width="400" height="100"></canvas>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const canvas = document.getElementById('testChart');
+
+        async function test() {
+            try {
+                // 1. Verificar Chart.js
+                if (typeof window.Chart === 'undefined') {
+                    throw new Error('Chart.js nÃ£o estÃ¡ carregado!');
+                }
+                log('âœ… Chart.js carregado', 'success');
+
+                // 2. Buscar dados de perÃ­odo
+                const response = await fetch('/api/dashboard/os/periodo');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const { data } = await response.json();
+                log(`âœ… API retornou ${data.length} perÃ­odos`, 'success');
+
+                // 3. Criar Chart
+                const labels = data.map(item => item.periodo_label);
+                const values = data.map(item => Number(item.total) || 0);
+
+                const chart = new Chart(canvas, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Total OS',
+                            data: values,
+                            borderColor: 'rgb(243,156,18)',
+                            backgroundColor: 'rgba(243,156,18,0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+                log('âœ… Chart renderizado com sucesso', 'success');
+
+            } catch (error) {
+                log(`âŒ Erro: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+
+        function log(message, type = 'info') {
+            statusDiv.textContent = message;
+            statusDiv.className = type;
+            console.log(message);
+        }
+
+        // Aguardar DOM estar pronto, depois testar
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', test);
+        } else {
+            test();
+        }
+    </script>
+</body>
+</html>

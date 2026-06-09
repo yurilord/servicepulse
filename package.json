@@ -1,0 +1,28 @@
+﻿{
+    "name":  "servicepulse",
+    "version":  "1.0.0",
+    "description":  "Dashboard de ordens de servico com Node.js, Express e MariaDB",
+    "main":  "server.js",
+    "type":  "module",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "dev":  "node server.js",
+                    "test:api":  "node testar-api.js",
+                    "test:dashboard":  "node test-dashboard.js",
+                    "test:proposta-doc":  "node test-proposta-documento.js"
+                },
+    "keywords":  [
+                     "dashboard",
+                     "ordens",
+                     "servico",
+                     "portfolio"
+                 ],
+    "author":  "Portfolio Demo",
+    "license":  "MIT",
+    "dependencies":  {
+                         "express":  "^4.18.2",
+                         "mysql2":  "^3.6.5",
+                         "cors":  "^2.8.5",
+                         "dotenv":  "^16.3.1"
+                     }
+}
